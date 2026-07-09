@@ -26,14 +26,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     dishList.innerHTML = dishes.map(d => `
       <div class="col-md-4 mb-3">
-        <div class="card h-100">
-          <div class="card-body">
-            <h5 class="card-title">${d.name}</h5>
-            <span class="badge bg-secondary mb-2">${d.category}</span>
-            <p class="card-text">${d.description || ''}</p>
-            <p class="fw-bold">$${parseFloat(d.price).toFixed(2)}</p>
-            <button class="btn btn-sm btn-outline-primary edit-btn" data-id="${d.id}">Edit</button>
-            <button class="btn btn-sm btn-outline-danger delete-btn" data-id="${d.id}">Delete</button>
+        <div class="dish-ticket">
+          <span class="dish-category">${d.category}</span>
+          <h5>${d.name}</h5>
+          <p class="dish-desc">${d.description || ''}</p>
+          <p class="dish-price">$${parseFloat(d.price).toFixed(2)}</p>
+          <div class="ticket-actions">
+            <button class="btn-ticket-ghost edit-btn" data-id="${d.id}">Edit</button>
+            <button class="btn-ticket-outline delete-btn" data-id="${d.id}">Delete</button>
           </div>
         </div>
       </div>

@@ -8,10 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
   async function loadDishesForOrder() {
     const dishes = await apiRequest('/dishes');
     dishCheckboxes.innerHTML = dishes.map(d => `
-      <div class="form-check mb-2 d-flex align-items-center gap-2">
+      <div class="dish-check-row d-flex align-items-center gap-2">
         <input class="form-check-input dish-check" type="checkbox" value="${d.id}" id="dish${d.id}">
-        <label class="form-check-label flex-grow-1" for="dish${d.id}">${d.name} ($${parseFloat(d.price).toFixed(2)})</label>
-        <input type="number" min="1" value="1" class="form-control form-control-sm qty-input" style="width:70px" data-id="${d.id}">
+        <label class="form-check-label flex-grow-1" for="dish${d.id}">${d.name} <span class="text-muted-ticket">($${parseFloat(d.price).toFixed(2)})</span></label>
+        <input type="number" min="1" value="1" class="form-control form-control-sm qty-input" style="width:65px" data-id="${d.id}">
       </div>
     `).join('');
   }
@@ -22,19 +22,20 @@ document.addEventListener('DOMContentLoaded', () => {
       orderList.innerHTML = '<p class="text-muted">No orders yet.</p>';
       return;
     }
+    const statusClass = (s) => s === 'Pending' ? 'status-pending' : s === 'In Progress' ? 'status-inprogress' : 'status-completed';
+
     orderList.innerHTML = orders.map(o => `
-      <div class="card mb-2">
-        <div class="card-body d-flex justify-content-between align-items-center">
-          <div>
-            <strong>Order #${o.id}</strong> — $${parseFloat(o.total).toFixed(2)}
-            <div class="text-muted small">${new Date(o.created_at).toLocaleString()}</div>
-          </div>
-          <select class="form-select form-select-sm status-select" style="width:150px" data-id="${o.id}">
-            <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
-            <option value="In Progress" ${o.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-            <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
-          </select>
+      <div class="order-chit">
+        <div>
+          <div class="order-id">Order #${String(o.id).padStart(4, '0')}</div>
+          <div class="order-time">${new Date(o.created_at).toLocaleString()}</div>
         </div>
+        <div class="order-total">$${parseFloat(o.total).toFixed(2)}</div>
+        <select class="form-select form-select-sm status-select ${statusClass(o.status)}" style="width:150px" data-id="${o.id}">
+          <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+          <option value="In Progress" ${o.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+          <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+        </select>
       </div>
     `).join('');
 
@@ -44,6 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
           method: 'PUT',
           body: JSON.stringify({ status: sel.value })
         });
+        sel.classList.remove('status-pending', 'status-inprogress', 'status-completed');
+        sel.classList.add(statusClass(sel.value));
       });
     });
   }

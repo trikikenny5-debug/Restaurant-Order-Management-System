@@ -54,8 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (navAuthArea) {
     navAuthArea.innerHTML = isLoggedIn()
-      ? '<a href="dishes.html" class="nav-link d-inline">Menu</a><a href="orders.html" class="nav-link d-inline">Orders</a><a href="dashboard.html" class="nav-link d-inline">Dashboard</a><button id="logoutBtn" class="btn btn-outline-danger btn-sm ms-2">Logout</button>'
-      : '<a href="login.html" class="btn btn-primary btn-sm">Login</a>';
+      ? '<a href="dishes.html">Menu</a><a href="orders.html">Orders</a><a href="dashboard.html">Dashboard</a><button id="logoutBtn" class="btn-ticket-outline">Logout</button>'
+      : '<a href="login.html" class="btn-ticket-primary" style="text-transform:uppercase;">Login</a>';
 
     const dynamicLogout = document.getElementById('logoutBtn');
     if (dynamicLogout) {

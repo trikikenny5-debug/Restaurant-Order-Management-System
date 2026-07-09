@@ -43,3 +43,4 @@ INSERT INTO dishes (name, description, price, category) VALUES
 ('Margherita Pizza', 'Classic tomato, mozzarella, basil', 12.50, 'Pizza'),
 ('Grilled Chicken', 'Served with fries and salad', 14.00, 'Main'),
 ('Tiramisu', 'Homemade Italian dessert', 6.50, 'Dessert');
+

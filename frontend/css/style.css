@@ -1,17 +1,441 @@
+/* ============================================
+   THE TICKET RAIL — design system
+   A kitchen order-chit aesthetic for staff use:
+   ticket paper, expo-rail navigation, stamped
+   monospace numbers, and status colors that map
+   to a real kitchen line.
+   ============================================ */
+
+:root {
+  --ink: #2B2A28;
+  --paper: #FAF6ED;
+  --paper-shadow: #EDE6D3;
+  --amber: #E0912F;
+  --amber-dark: #B9741C;
+  --sage: #5F7D5C;
+  --rust: #B3502E;
+  --muted: #8A8172;
+  --line: #DCD3BE;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
-  background-color: #f7f8fa;
+  background-color: var(--paper-shadow);
+  font-family: 'Work Sans', -apple-system, sans-serif;
+  color: var(--ink);
 }
 
-.navbar-brand {
+h1, h2, h3, h4, h5, .brand-mark, .stat-number, .order-id {
+  font-family: 'Space Mono', 'Courier New', monospace;
+}
+
+/* ---------- Expo rail (navbar) ---------- */
+.expo-rail {
+  background-color: var(--ink);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  border-bottom: 3px solid var(--amber);
+}
+
+.expo-rail .brand-mark {
+  color: var(--paper);
   font-weight: 700;
-  color: #2050e0 !important;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.card {
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
+.expo-rail .brand-mark::before {
+  content: "\1F37D";
+  font-size: 1rem;
 }
 
-.card:hover {
-  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+.expo-rail .nav-links {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.expo-rail .nav-links a {
+  color: #C9C2B2;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.expo-rail .nav-links a:hover {
+  color: var(--paper);
+  border-bottom-color: var(--amber);
+}
+
+/* ---------- Buttons ---------- */
+.btn-ticket-primary {
+  background-color: var(--amber);
+  color: var(--ink);
+  border: none;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  padding: 0.55rem 1.2rem;
+  border-radius: 3px;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-ticket-primary:hover {
+  background-color: var(--amber-dark);
+  color: var(--paper);
+}
+
+.btn-ticket-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-ticket-outline {
+  background: transparent;
+  border: 1.5px solid var(--rust);
+  color: var(--rust);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0.9rem;
+  border-radius: 3px;
+}
+
+.btn-ticket-outline:hover {
+  background-color: var(--rust);
+  color: var(--paper);
+}
+
+.btn-ticket-ghost {
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.4rem 0.9rem;
+  border-radius: 3px;
+}
+
+.btn-ticket-ghost:hover {
+  border-color: var(--ink);
+}
+
+/* ---------- Hero (landing page) ---------- */
+.hero-ticket {
+  max-width: 640px;
+  margin: 4rem auto;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.hero-ticket::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px; right: -1px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg, var(--muted) 0 8px, transparent 8px 16px
+  );
+  opacity: 0.35;
+}
+
+.hero-eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-dark);
+  margin-bottom: 0.75rem;
+}
+
+.hero-ticket h1 {
+  font-size: 1.9rem;
+  margin-bottom: 1rem;
+}
+
+.hero-ticket p {
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+}
+
+/* ---------- Auth cards (login/register) ---------- */
+.auth-ticket {
+  max-width: 400px;
+  margin: 3.5rem auto;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2.25rem 2rem;
+  position: relative;
+}
+
+.auth-ticket::before {
+  content: "";
+  position: absolute;
+  top: -1px; left: -1px; right: -1px;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg, var(--muted) 0 8px, transparent 8px 16px
+  );
+  opacity: 0.35;
+}
+
+.auth-ticket h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+
+.auth-ticket label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.auth-ticket .form-control {
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background-color: #fff;
+  padding: 0.6rem 0.75rem;
+}
+
+.auth-ticket .form-control:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px rgba(224, 145, 47, 0.15);
+}
+
+.auth-ticket .switch-link {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.auth-ticket .switch-link a {
+  color: var(--amber-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- Page container ---------- */
+.page-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.page-title {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+
+/* ---------- Dish tickets ---------- */
+.dish-form-card {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+
+.dish-form-card h5 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--amber-dark);
+  margin-bottom: 1rem;
+}
+
+.filter-box .form-control {
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+}
+
+.dish-ticket {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.1rem 1.2rem 1.2rem;
+  height: 100%;
+  position: relative;
+  transition: box-shadow 0.15s ease;
+}
+
+.dish-ticket:hover {
+  box-shadow: 2px 3px 0 var(--line);
+}
+
+.dish-ticket .dish-category {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sage);
+  background: rgba(95, 125, 92, 0.12);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  display: inline-block;
+  margin-bottom: 0.6rem;
+}
+
+.dish-ticket h5 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+.dish-ticket .dish-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  min-height: 2.4em;
+  margin-bottom: 0.6rem;
+}
+
+.dish-ticket .dish-price {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+}
+
+.dish-ticket .ticket-actions {
+  display: flex;
+  gap: 0.5rem;
+  border-top: 1px dashed var(--line);
+  padding-top: 0.7rem;
+}
+
+/* ---------- Order tickets ---------- */
+.order-panel {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1.5rem;
+}
+
+.order-panel h5 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--amber-dark);
+  margin-bottom: 1rem;
+}
+
+.order-chit {
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+  border-radius: 3px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 0.7rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.order-chit .order-id {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.order-chit .order-total {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.order-chit .order-time {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.status-select {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-radius: 3px;
+  border: 1.5px solid var(--line);
+  font-weight: 700;
+}
+
+.status-select.status-pending { color: var(--rust); border-color: var(--rust); }
+.status-select.status-inprogress { color: var(--amber-dark); border-color: var(--amber); }
+.status-select.status-completed { color: var(--sage); border-color: var(--sage); }
+
+.dish-check-row {
+  border-bottom: 1px dashed var(--line);
+  padding: 0.55rem 0;
+}
+
+.dish-check-row:last-child {
+  border-bottom: none;
+}
+
+/* ---------- Dashboard ---------- */
+.stat-board {
+  background-color: var(--ink);
+  border-radius: 4px;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  color: var(--paper);
+  height: 100%;
+}
+
+.stat-board .stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #A79F8E;
+  margin-bottom: 0.6rem;
+}
+
+.stat-board .stat-number {
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: var(--amber);
+}
+
+/* ---------- Utility ---------- */
+.text-muted-ticket {
+  color: var(--muted);
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
 }
