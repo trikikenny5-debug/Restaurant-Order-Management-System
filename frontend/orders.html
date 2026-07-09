@@ -2,33 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Orders — Restaurant Manager</title>
+<title>Orders — Ticket Rail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-expand navbar-light bg-white border-bottom px-3">
-  <a class="navbar-brand" href="index.html">Restaurant Manager</a>
-  <div id="navAuthArea" class="ms-auto"></div>
+<nav class="expo-rail">
+  <a class="brand-mark" href="index.html">Ticket Rail</a>
+  <div id="navAuthArea" class="nav-links"></div>
 </nav>
 
-<div class="container py-4">
-  <h2 class="mb-4">Order Management</h2>
+<div class="page-wrap">
+  <h2 class="page-title">Orders</h2>
+  <p class="page-subtitle">Fire a new order, then walk it down the line as it cooks.</p>
 
   <div class="row">
     <div class="col-md-5">
-      <div class="card mb-4">
-        <div class="card-body">
-          <h5 class="card-title">New Order</h5>
-          <form id="newOrderForm">
-            <div id="dishCheckboxes" class="mb-3"></div>
-            <button type="submit" class="btn btn-primary">Place Order</button>
-          </form>
-        </div>
+      <div class="order-panel mb-4">
+        <h5>New Order</h5>
+        <form id="newOrderForm">
+          <div id="dishCheckboxes" class="mb-3"></div>
+          <button type="submit" class="btn-ticket-primary">Place Order</button>
+        </form>
       </div>
     </div>
     <div class="col-md-7">
-      <h5>Order History</h5>
+      <h5 class="text-muted-ticket text-uppercase" style="font-size:0.85rem;letter-spacing:0.04em;">Order History</h5>
       <div id="orderList"></div>
     </div>
   </div>
