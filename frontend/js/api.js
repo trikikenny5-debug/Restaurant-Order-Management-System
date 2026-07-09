@@ -1,4 +1,3 @@
-// Central place for API base URL and fetch helper
 const API_BASE = 'http://localhost:5000/api';
 
 function getToken() {
