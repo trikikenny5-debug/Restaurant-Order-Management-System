@@ -25,19 +25,54 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusClass = (s) => s === 'Pending' ? 'status-pending' : s === 'In Progress' ? 'status-inprogress' : 'status-completed';
 
     orderList.innerHTML = orders.map(o => `
-      <div class="order-chit">
-        <div>
-          <div class="order-id">Order #${String(o.id).padStart(4, '0')}</div>
-          <div class="order-time">${new Date(o.created_at).toLocaleString()}</div>
+      <div class="order-chit-wrap" data-order-wrap="${o.id}">
+        <div class="order-chit">
+          <div>
+            <div class="order-id">Order #${String(o.id).padStart(4, '0')}</div>
+            <div class="order-time">${new Date(o.created_at).toLocaleString()}</div>
+          </div>
+          <div class="order-total">$${parseFloat(o.total).toFixed(2)}</div>
+          <button class="btn-ticket-ghost view-btn" data-id="${o.id}">View</button>
+          <select class="form-select form-select-sm status-select ${statusClass(o.status)}" style="width:150px" data-id="${o.id}">
+            <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+            <option value="In Progress" ${o.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
+            <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+          </select>
         </div>
-        <div class="order-total">$${parseFloat(o.total).toFixed(2)}</div>
-        <select class="form-select form-select-sm status-select ${statusClass(o.status)}" style="width:150px" data-id="${o.id}">
-          <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
-          <option value="In Progress" ${o.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
-          <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
-        </select>
+        <div class="order-items-panel d-none" id="items-${o.id}"></div>
       </div>
     `).join('');
+
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const panel = document.getElementById(`items-${btn.dataset.id}`);
+        const isHidden = panel.classList.contains('d-none');
+
+        if (isHidden) {
+          panel.innerHTML = '<div class="order-items-loading">Loading...</div>';
+          panel.classList.remove('d-none');
+          btn.textContent = 'Hide';
+          try {
+            const order = await apiRequest(`/orders/${btn.dataset.id}`);
+            if (!order.items || order.items.length === 0) {
+              panel.innerHTML = '<p class="text-muted-ticket mb-0">No items found.</p>';
+              return;
+            }
+            panel.innerHTML = order.items.map(item => `
+              <div class="order-line-item">
+                <span>${item.quantity} &times; ${item.dish_name}</span>
+                <span class="order-line-total">$${(parseFloat(item.unit_price) * item.quantity).toFixed(2)}</span>
+              </div>
+            `).join('');
+          } catch (err) {
+            panel.innerHTML = `<p class="text-danger mb-0">${err.message}</p>`;
+          }
+        } else {
+          panel.classList.add('d-none');
+          btn.textContent = 'View';
+        }
+      });
+    });
 
     document.querySelectorAll('.status-select').forEach(sel => {
       sel.addEventListener('change', async () => {

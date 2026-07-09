@@ -401,6 +401,46 @@ h1, h2, h3, h4, h5, .brand-mark, .stat-number, .order-id {
   border-bottom: none;
 }
 
+.order-chit-wrap {
+  margin-bottom: 0.7rem;
+}
+
+.order-chit-wrap .order-chit {
+  margin-bottom: 0;
+  border-radius: 3px 3px 0 0;
+}
+
+.order-items-panel {
+  background-color: #F2EDE0;
+  border: 1px solid var(--line);
+  border-top: none;
+  border-radius: 0 0 3px 3px;
+  padding: 0.7rem 1.1rem;
+}
+
+.order-line-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--line);
+}
+
+.order-line-item:last-child {
+  border-bottom: none;
+}
+
+.order-line-total {
+  font-family: 'Space Mono', monospace;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.order-items-loading {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 /* ---------- Dashboard ---------- */
 .stat-board {
   background-color: var(--ink);
