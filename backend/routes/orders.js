@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
 const authenticateToken = require('../middleware/auth');
+const { isPositiveInteger } = require('../utils/validate');
 
 // POST /api/orders  body: { items: [{ dishId, quantity }] }
 router.post('/', authenticateToken, async (req, res) => {
@@ -10,6 +11,17 @@ router.post('/', authenticateToken, async (req, res) => {
     const { items } = req.body;
     if (!items || !Array.isArray(items) || items.length === 0) {
       return res.status(400).json({ error: 'Order must include at least one item' });
+    }
+    if (items.length > 50) {
+      return res.status(400).json({ error: 'An order can include at most 50 line items' });
+    }
+    for (const item of items) {
+      if (!isPositiveInteger(item.dishId)) {
+        return res.status(400).json({ error: 'Each item must have a valid dish' });
+      }
+      if (item.quantity !== undefined && !isPositiveInteger(item.quantity, 50)) {
+        return res.status(400).json({ error: 'Quantity must be a whole number between 1 and 50' });
+      }
     }
 
     await connection.beginTransaction();

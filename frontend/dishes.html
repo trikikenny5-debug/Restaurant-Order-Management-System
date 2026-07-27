@@ -26,16 +26,28 @@
           <input type="hidden" id="dishId">
           <div class="row g-2">
             <div class="col-md-6">
-              <input type="text" id="dishName" class="form-control mb-2" placeholder="Dish name" required>
+              <input type="text" id="dishName" class="form-control mb-2" placeholder="Dish name" maxlength="100" required>
             </div>
             <div class="col-md-6">
-              <input type="text" id="dishCategory" class="form-control mb-2" placeholder="Category" required>
+              <input type="text" id="dishCategory" class="form-control mb-2" placeholder="Category" maxlength="50" required>
             </div>
             <div class="col-md-6">
-              <input type="number" step="0.01" id="dishPrice" class="form-control mb-2" placeholder="Price" required>
+              <input type="number" step="0.01" min="0.01" max="10000" id="dishPrice" class="form-control mb-2" placeholder="Price" required>
             </div>
             <div class="col-md-12">
-              <textarea id="dishDescription" class="form-control mb-2" placeholder="Description"></textarea>
+              <textarea id="dishDescription" class="form-control mb-2" placeholder="Description" maxlength="1000"></textarea>
+            </div>
+            <div class="col-md-12">
+              <label class="form-label" style="font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em;">Dish Photo</label>
+              <div class="d-flex align-items-center gap-3 mb-2 flex-wrap">
+                <img id="dishImagePreview" src="" alt="" class="dish-upload-preview d-none">
+                <div>
+                  <label for="dishImageFile" class="btn-ticket-ghost" style="cursor:pointer; display:inline-block;">Upload Photo</label>
+                  <input type="file" id="dishImageFile" accept="image/jpeg,image/png,image/webp,image/gif" class="d-none">
+                  <div id="uploadStatus" class="text-muted-ticket" style="font-size:0.75rem; margin-top:0.4rem;"></div>
+                </div>
+              </div>
+              <input type="hidden" id="dishImageUrl">
             </div>
           </div>
           <button type="submit" class="btn-ticket-primary">Save Dish</button>
@@ -53,6 +65,7 @@
 
 <script src="js/api.js"></script>
 <script src="js/auth.js"></script>
+<script src="js/toast.js"></script>
 <script src="js/dishes.js"></script>
 </body>
 </html>

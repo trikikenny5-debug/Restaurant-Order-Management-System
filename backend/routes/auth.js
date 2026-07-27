@@ -3,14 +3,22 @@ const router = express.Router();
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
+const { isNonEmptyString } = require('../utils/validate');
 require('dotenv').config();
 
 // POST /api/auth/register
 router.post('/register', async (req, res) => {
   try {
     const { username, password } = req.body;
-    if (!username || !password) {
-      return res.status(400).json({ error: 'Username and password are required' });
+
+    if (!isNonEmptyString(username, 50)) {
+      return res.status(400).json({ error: 'Username is required (max 50 characters)' });
+    }
+    if (!/^[a-zA-Z0-9_.\- ]{3,50}$/.test(username.trim())) {
+      return res.status(400).json({ error: 'Username must be 3-50 characters, letters/numbers/spaces only' });
+    }
+    if (typeof password !== 'string' || password.length < 6) {
+      return res.status(400).json({ error: 'Password must be at least 6 characters' });
     }
 
     const [existing] = await pool.query('SELECT id FROM users WHERE username = ?', [username]);

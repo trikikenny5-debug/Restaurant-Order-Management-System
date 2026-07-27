@@ -6,26 +6,44 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!orderList) return;
 
   async function loadDishesForOrder() {
-    const dishes = await apiRequest('/dishes');
-    dishCheckboxes.innerHTML = dishes.map(d => `
-      <div class="dish-check-row d-flex align-items-center gap-2">
-        <input class="form-check-input dish-check" type="checkbox" value="${d.id}" id="dish${d.id}">
-        <label class="form-check-label flex-grow-1" for="dish${d.id}">${d.name} <span class="text-muted-ticket">($${parseFloat(d.price).toFixed(2)})</span></label>
-        <input type="number" min="1" value="1" class="form-control form-control-sm qty-input" style="width:65px" data-id="${d.id}">
-      </div>
-    `).join('');
+    try {
+      const dishes = await apiRequest('/dishes');
+      dishCheckboxes.innerHTML = dishes.map(d => `
+        <div class="dish-check-row d-flex align-items-center gap-2">
+          <input class="form-check-input dish-check" type="checkbox" value="${d.id}" id="dish${d.id}">
+          <label class="form-check-label flex-grow-1" for="dish${d.id}">${d.name} <span class="text-muted-ticket">($${parseFloat(d.price).toFixed(2)})</span></label>
+          <input type="number" min="1" value="1" class="form-control form-control-sm qty-input" style="width:65px" data-id="${d.id}">
+        </div>
+      `).join('');
+    } catch (err) {
+      dishCheckboxes.innerHTML = `<div class="alert alert-danger">${err.message}</div>`;
+    }
   }
 
+  const statusClass = (s) => s === 'Pending' ? 'status-pending' : s === 'In Progress' ? 'status-inprogress' : 'status-completed';
+
   async function loadOrders() {
-    const orders = await apiRequest('/orders');
-    if (orders.length === 0) {
-      orderList.innerHTML = '<p class="text-muted">No orders yet.</p>';
+    orderList.innerHTML = `
+      <div class="skeleton-line" style="width:100%"></div>
+      <div class="skeleton-line" style="width:90%"></div>
+      <div class="skeleton-line" style="width:95%"></div>
+    `;
+
+    let orders;
+    try {
+      orders = await apiRequest('/orders');
+    } catch (err) {
+      orderList.innerHTML = `<div class="alert alert-danger">${err.message}</div>`;
       return;
     }
-    const statusClass = (s) => s === 'Pending' ? 'status-pending' : s === 'In Progress' ? 'status-inprogress' : 'status-completed';
 
-    orderList.innerHTML = orders.map(o => `
-      <div class="order-chit-wrap" data-order-wrap="${o.id}">
+    if (orders.length === 0) {
+      orderList.innerHTML = '<p class="text-muted-ticket">No orders yet.</p>';
+      return;
+    }
+
+    orderList.innerHTML = orders.map((o, i) => `
+      <div class="order-chit-wrap fade-in-up" style="animation-delay:${i * 0.05}s" data-order-wrap="${o.id}">
         <div class="order-chit">
           <div>
             <div class="order-id">Order #${String(o.id).padStart(4, '0')}</div>
@@ -39,18 +57,18 @@ document.addEventListener('DOMContentLoaded', () => {
             <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
           </select>
         </div>
-        <div class="order-items-panel d-none" id="items-${o.id}"></div>
+        <div class="order-items-panel" id="items-${o.id}"></div>
       </div>
     `).join('');
 
     document.querySelectorAll('.view-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const panel = document.getElementById(`items-${btn.dataset.id}`);
-        const isHidden = panel.classList.contains('d-none');
+        const isExpanded = panel.classList.contains('expanded');
 
-        if (isHidden) {
+        if (!isExpanded) {
           panel.innerHTML = '<div class="order-items-loading">Loading...</div>';
-          panel.classList.remove('d-none');
+          panel.classList.add('expanded');
           btn.textContent = 'Hide';
           try {
             const order = await apiRequest(`/orders/${btn.dataset.id}`);
@@ -68,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
             panel.innerHTML = `<p class="text-danger mb-0">${err.message}</p>`;
           }
         } else {
-          panel.classList.add('d-none');
+          panel.classList.remove('expanded');
           btn.textContent = 'View';
         }
       });
@@ -76,12 +94,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.status-select').forEach(sel => {
       sel.addEventListener('change', async () => {
-        await apiRequest(`/orders/${sel.dataset.id}/status`, {
-          method: 'PUT',
-          body: JSON.stringify({ status: sel.value })
-        });
-        sel.classList.remove('status-pending', 'status-inprogress', 'status-completed');
-        sel.classList.add(statusClass(sel.value));
+        const previousValue = sel.dataset.previousValue || sel.value;
+        try {
+          await apiRequest(`/orders/${sel.dataset.id}/status`, {
+            method: 'PUT',
+            body: JSON.stringify({ status: sel.value })
+          });
+          sel.classList.remove('status-pending', 'status-inprogress', 'status-completed');
+          sel.classList.add(statusClass(sel.value));
+          sel.dataset.previousValue = sel.value;
+          showToast(`Order updated to ${sel.value}`, 'success');
+        } catch (err) {
+          sel.value = previousValue; // revert the dropdown since the update didn't actually save
+          showToast(err.message, 'error');
+        }
       });
     });
   }
@@ -95,16 +121,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     if (items.length === 0) {
-      alert('Select at least one dish');
+      showToast('Select at least one dish', 'error');
       return;
     }
 
     try {
       await apiRequest('/orders', { method: 'POST', body: JSON.stringify({ items }) });
+      showToast('Order placed successfully', 'success');
       loadOrders();
       newOrderForm.reset();
     } catch (err) {
-      alert(err.message);
+      showToast(err.message, 'error');
     }
   });
 
