@@ -1,21 +1,29 @@
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 require('dotenv').config();
 
 const authRoutes = require('./routes/auth');
 const dishesRoutes = require('./routes/dishes');
 const ordersRoutes = require('./routes/orders');
 const dashboardRoutes = require('./routes/dashboard');
+const publicRoutes = require('./routes/public');
+const reservationsRoutes = require('./routes/reservations');
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
+// Serve uploaded dish photos, e.g. http://localhost:5000/uploads/12345-photo.jpg
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
 app.use('/api/auth', authRoutes);
 app.use('/api/dishes', dishesRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/public', publicRoutes);
+app.use('/api/reservations', reservationsRoutes);
 
 app.get('/', (req, res) => {
   res.json({ message: 'Restaurant Order Management API is running' });

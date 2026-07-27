@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reserve a Table — Ticket Rail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Space+Mono:wght@400;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body class="public-bg">
+<nav class="expo-rail">
+  <a class="brand-mark" href="index.html">Ticket Rail</a>
+  <div id="navAuthArea" class="nav-links"></div>
+</nav>
+
+<div class="reservation-wrap">
+  <div class="reservation-info fade-in-up">
+    <div class="hero-eyebrow-line">Join us for an evening</div>
+    <h2>Reserve Your Table</h2>
+    <p>Tell us when you're coming and how many are joining — we'll confirm your table by phone shortly after.</p>
+
+    <div class="res-info-row">
+      <span class="res-info-label">Kitchen Hours</span>
+      <span class="res-info-value">Every day &middot; 10:00 AM &ndash; 12:00 AM</span>
+    </div>
+    <div class="res-info-row">
+      <span class="res-info-label">Party Size</span>
+      <span class="res-info-value">1 &ndash; 20 guests</span>
+    </div>
+    <div class="res-info-row">
+      <span class="res-info-label">Confirmation</span>
+      <span class="res-info-value">By phone, within a few hours</span>
+    </div>
+
+    <div class="section-ornament" style="text-align:left; margin-top:1.5rem;">&#9670;&#9671;&#9670;</div>
+  </div>
+
+  <div class="auth-ticket ornate-frame" style="max-width:440px; margin:0;">
+    <h2>Booking Details</h2>
+    <div id="resSuccess" class="alert alert-success d-none"></div>
+    <div id="resError" class="alert alert-danger d-none"></div>
+
+    <form id="reservationForm">
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-control" id="resName" maxlength="100" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" class="form-control" id="resPhone" pattern="[0-9+\-\s()]{6,20}" title="Numbers, spaces, +, -, ( ) only — 6 to 20 characters" required>
+      </div>
+      <div class="row">
+        <div class="col-6 mb-3">
+          <label class="form-label">Party Size</label>
+          <input type="number" min="1" max="20" value="2" class="form-control" id="resPartySize" required>
+        </div>
+        <div class="col-6 mb-3">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-control" id="resDate" required>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Time</label>
+        <input type="time" class="form-control" id="resTime" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Notes (optional)</label>
+        <textarea class="form-control" id="resNotes" placeholder="Allergies, special occasion, seating preference..."></textarea>
+      </div>
+      <button type="submit" class="btn-ticket-primary w-100">Request Reservation</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/falling-stars.js"></script>
+<script src="js/toast.js"></script>
+<script src="js/reservation.js"></script>
+</body>
+</html>
