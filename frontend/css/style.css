@@ -1647,3 +1647,70 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   color: var(--amber);
   font-weight: 700;
 }
+
+/* ---------- Order receipt (printable) ---------- */
+.receipt-print-area {
+  display: none;
+}
+
+.receipt-paper {
+  width: 300px;
+  margin: 0 auto;
+  font-family: 'Space Mono', 'Courier New', monospace;
+  color: #111;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.receipt-paper .receipt-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 2px;
+}
+
+.receipt-paper .receipt-sub {
+  text-align: center;
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+
+.receipt-paper .receipt-divider {
+  border-top: 1px dashed #111;
+  margin: 8px 0;
+}
+
+.receipt-paper .receipt-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt-paper .receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.receipt-paper .receipt-thanks {
+  text-align: center;
+  margin-top: 14px;
+  font-size: 11px;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .receipt-print-area, .receipt-print-area * {
+    visibility: visible;
+  }
+  .receipt-print-area {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

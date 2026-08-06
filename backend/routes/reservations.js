@@ -73,6 +73,29 @@ router.post('/', async (req, res) => {
   }
 });
 
+// GET /api/reservations/lookup?phone=...  (public — find your bookings if you forgot the ID)
+router.get('/lookup', async (req, res) => {
+  try {
+    const { phone } = req.query;
+    if (!isValidPhone(phone)) {
+      return res.status(400).json({ error: 'Please enter a valid phone number' });
+    }
+
+    const [rows] = await pool.query(
+      `SELECT id, customer_name, party_size, reservation_date, reservation_time, status
+       FROM reservations
+       WHERE REPLACE(phone, ' ', '') = REPLACE(?, ' ', '') AND status != 'Cancelled'
+       ORDER BY reservation_date, reservation_time`,
+      [phone.trim()]
+    );
+
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error looking up reservations' });
+  }
+});
+
 // POST /api/reservations/cancel  (public — a client cancelling their own reservation)
 router.post('/cancel', async (req, res) => {
   try {

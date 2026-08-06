@@ -133,6 +133,7 @@ npx serve .
 | PUT | /api/orders/:id/status | Yes | Update status (Pending/In Progress/Completed) |
 | GET | /api/dashboard/stats | Yes | Totals, revenue, best-seller, chart data |
 | POST | /api/reservations | No | Book a table (validates hours, date/time, capacity) |
+| GET | /api/reservations/lookup?phone= | No | Find reservations by phone (no ID needed) |
 | POST | /api/reservations/cancel | No | Client cancels their own booking (id + phone) |
 | GET | /api/reservations | Yes | Staff: view all reservations |
 | PUT | /api/reservations/:id/status | Yes | Staff: confirm/cancel a reservation |
