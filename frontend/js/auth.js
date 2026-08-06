@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
           body: JSON.stringify({ username, password })
         });
         setToken(data.token);
-        window.location.href = 'dishes.html';
+        window.location.href = 'dashboard.html';
       } catch (err) {
         errorBox.textContent = err.message;
         errorBox.classList.remove('d-none');
@@ -76,10 +76,10 @@ document.addEventListener('DOMContentLoaded', () => {
     // public nav link. This is basic obscurity, not real security; the real
     // protection is still the JWT check on every staff-only route/page.
     const staffLinks = loggedIn ? `
+      <a href="dashboard.html">Dashboard</a>
       <a href="dishes.html">Manage Menu</a>
       <a href="orders.html">Orders</a>
       <a href="manage-reservations.html">Reservations</a>
-      <a href="dashboard.html">Dashboard</a>
       <button id="logoutBtn" class="btn-ticket-outline">Logout</button>
     ` : '';
 
