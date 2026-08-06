@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       successBox.innerHTML = `Thanks! Your reservation request <strong>#${String(data.id).padStart(4, '0')}</strong> has been sent — we'll confirm shortly.
-        <br>Save this ID — you can <a href="cancel-reservation.html">cancel your reservation</a> anytime using it plus your phone number.`;
+        <br>You can <a href="cancel-reservation.html">cancel your reservation</a> anytime using just the phone number you booked with.`;
       successBox.classList.remove('d-none');
       form.reset();
       document.getElementById('resPartySize').value = 2;

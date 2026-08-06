@@ -2,8 +2,42 @@ document.addEventListener('DOMContentLoaded', () => {
   const orderList = document.getElementById('orderList');
   const newOrderForm = document.getElementById('newOrderForm');
   const dishCheckboxes = document.getElementById('dishCheckboxes');
+  const receiptArea = document.getElementById('receiptArea');
 
   if (!orderList) return;
+
+  async function printReceipt(orderId) {
+    try {
+      const order = await apiRequest(`/orders/${orderId}`);
+      const items = order.items || [];
+
+      const itemRows = items.map(item => `
+        <div class="receipt-row">
+          <span>${item.quantity} x ${item.dish_name}</span>
+          <span>$${(parseFloat(item.unit_price) * item.quantity).toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      receiptArea.innerHTML = `
+        <div class="receipt-paper">
+          <div class="receipt-title">Ticket Rail</div>
+          <div class="receipt-sub">Order Receipt</div>
+          <div class="receipt-divider"></div>
+          <div class="receipt-row"><span>Order #</span><span>${String(order.id).padStart(4, '0')}</span></div>
+          <div class="receipt-row"><span>Date</span><span>${new Date(order.created_at).toLocaleString()}</span></div>
+          <div class="receipt-divider"></div>
+          ${itemRows}
+          <div class="receipt-divider"></div>
+          <div class="receipt-total-row"><span>Total</span><span>$${parseFloat(order.total).toFixed(2)}</span></div>
+          <div class="receipt-thanks">Thank you for dining with us!</div>
+        </div>
+      `;
+
+      window.print();
+    } catch (err) {
+      showToast(err.message, 'error');
+    }
+  }
 
   async function loadDishesForOrder() {
     try {
@@ -51,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="order-total">$${parseFloat(o.total).toFixed(2)}</div>
           <button class="btn-ticket-ghost view-btn" data-id="${o.id}">View</button>
+          <button class="btn-ticket-ghost print-btn" data-id="${o.id}">Print</button>
           <select class="form-select form-select-sm status-select ${statusClass(o.status)}" style="width:150px" data-id="${o.id}">
             <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
             <option value="In Progress" ${o.status === 'In Progress' ? 'selected' : ''}>In Progress</option>
@@ -92,6 +127,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
+    document.querySelectorAll('.print-btn').forEach(btn => {
+      btn.addEventListener('click', () => printReceipt(btn.dataset.id));
+    });
+
     document.querySelectorAll('.status-select').forEach(sel => {
       sel.addEventListener('change', async () => {
         const previousValue = sel.dataset.previousValue || sel.value;
@@ -126,10 +165,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     try {
-      await apiRequest('/orders', { method: 'POST', body: JSON.stringify({ items }) });
+      const newOrder = await apiRequest('/orders', { method: 'POST', body: JSON.stringify({ items }) });
       showToast('Order placed successfully', 'success');
       loadOrders();
       newOrderForm.reset();
+      printReceipt(newOrder.id);
     } catch (err) {
       showToast(err.message, 'error');
     }

@@ -76,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // public nav link. This is basic obscurity, not real security; the real
     // protection is still the JWT check on every staff-only route/page.
     const staffLinks = loggedIn ? `
-      <div class="nav-drawer-divider">Staff</div>
       <a href="dishes.html">Manage Menu</a>
       <a href="orders.html">Orders</a>
       <a href="manage-reservations.html">Reservations</a>
@@ -86,8 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     navAuthArea.innerHTML = `
       <div id="navLinksWrap" class="nav-links-wrap">
-        ${publicLinks}
-        ${staffLinks}
+        ${loggedIn ? staffLinks : publicLinks}
       </div>
     `;
 
